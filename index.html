@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brasaí Burger | Catálogo Digital</title>
+  <style>
+    :root {
+      --bg: #121212;
+      --card: #1e1e1e;
+      --primary: #e11d48;
+      --primary-hover: #be123c;
+      --accent: #f59e0b;
+      --text: #f9fafb;
+      --muted: #a1a1aa;
+      --border: #2e2e2e;
+      --whatsapp: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1f1f1f, #2a1215);
+      border-bottom: 1px solid var(--border);
+      padding: 30px 16px 26px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .badge-info {
+      display: inline-block;
+      margin-top: 12px;
+      background: rgba(225, 29, 72, 0.18);
+      border: 1px solid rgba(225, 29, 72, 0.45);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      color: #fda4af;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 14px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    .card-top {
+      background: #262223;
+      height: 115px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+    }
+
+    .tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--accent);
+      color: #121212;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #fbbf24;
+    }
+
+    .btn-add {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-add:hover {
+      background: var(--primary-hover);
+    }
+
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #09090b;
+      border-top: 1px solid var(--border);
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.45);
+      z-index: 100;
+    }
+
+    .cart-info {
+      font-size: 0.92rem;
+    }
+
+    .cart-info strong {
+      color: #fbbf24;
+      font-size: 1.05rem;
+    }
+
+    .cart-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-clear {
+      background: transparent;
+      border: 1px solid #3f3f46;
+      color: #d4d4d8;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-whatsapp:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Brasaí Burger</h1>
+    <p>Lanches caprichados, x-burgers, artesanais, combos e porções na chapa</p>
+    <span class="badge-info">Monte seu pedido e mande direto no WhatsApp</span>
+  </header>
+
+  <main class="container">
+    <div class="filters">
+      <button class="filter-btn active" onclick="filtrar('todos', this)">Tudo</button>
+      <button class="filter-btn" onclick="filtrar('xburgers', this)">X-Burgers & Clássicos</button>
+      <button class="filter-btn" onclick="filtrar('artesanais', this)">Artesanais & Frango</button>
+      <button class="filter-btn" onclick="filtrar('combos', this)">Combos</button>
+      <button class="filter-btn" onclick="filtrar('extras', this)">Porções & Bebidas</button>
+    </div>
+
+    <section class="grid" id="catalogo"></section>
+
+    <footer>
+      Modelo demonstrativo de catálogo digital • Desenvolvido por Foxghost
+    </footer>
+  </main>
+
+  <div class="cart-bar">
+    <div class="cart-info">
+      <span id="qtd-itens">0 itens</span> • Total: <strong id="total-valor">R$ 0,00</strong>
+    </div>
+    <div class="cart-actions">
+      <button class="btn-clear" onclick="limparCarrinho()">Limpar</button>
+      <button class="btn-whatsapp" id="btn-enviar" onclick="enviarWhatsApp()" disabled>Pedir no WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    // Troque pelo número da hamburgueria quando vender o site (formato: 55 + DDD + número)
+    const WHATSAPP_LOJA = "5500000000000";
+
+    const produtos = [
+      {
+        id: 1,
+        nome: "X-Bacon",
+        categoria: "xburgers",
+        tag: "Mais pedido",
+        emoji: "🥓",
+        desc: "Hambúrguer na chapa, queijo mussarela ou prato, fatias de bacon crocante, alface, tomate e maionese da casa.",
+        preco: 23.00
+      },
+      {
+        id: 2,
+        nome: "X-Tudo",
+        categoria: "xburgers",
+        tag: "Clássico",
+        emoji: "🍔",
+        desc: "Hambúrguer, presunto, queijo, bacon, ovo, milho, batata palha, alface, tomate e molho especial.",
+        preco: 26.00
+      },
+      {
+        id: 3,
+        nome: "X-Tudão",
+        categoria: "xburgers",
+        tag: "Gigante",
+        emoji: "👑",
+        desc: "Dois hambúrgueres, dobro de queijo, bacon em dobro, calabresa, ovo, presunto, milho, batata palha e salada completa.",
+        preco: 34.00
+      },
+      {
+        id: 4,
+        nome: "X-Salada",
+        categoria: "xburgers",
+        tag: "Tradicional",
+        emoji: "🥬",
+        desc: "Hambúrguer suculento, queijo derretido, alface fresquinha, tomate e maionese temperada.",
+        preco: 19.00
+      },
+      {
+        id: 5,
+        nome: "X-Calabresa",
+        categoria: "xburgers",
+        tag: "Na chapa",
+        emoji: "🌭",
+        desc: "Hambúrguer, calabresa fatiada e acebolada na chapa, queijo, alface, tomate e molho da casa.",
+        preco: 22.00
+      },
+      {
+        id: 6,
+        nome: "Brasaí Smash Duplo",
+        categoria: "artesanais",
+        tag: "Destaque",
+        emoji: "🔥",
+        desc: "Dois smash burgers bem selados, cheddar cremoso, bacon crocante e molho Brasaí no pão brioche.",
+        preco: 29.00
+      },
+      {
+        id: 7,
+        nome: "Cheddar & Cebola Caramelizada",
+        categoria: "artesanais",
+        tag: "Artesanal",
+        emoji: "🧅",
+        desc: "Blend alto na brasa, creme cheddar abundante e cebola caramelizada no pão brioche macio.",
+        preco: 28.00
+      },
+      {
+        id: 8,
+        nome: "Chicken Crispy Burger",
+        categoria: "artesanais",
+        tag: "Crocante",
+        emoji: "🍗",
+        desc: "Filé de frango empanado crocante, queijo, alface americana e maionese de ervas no pão brioche.",
+        preco: 24.00
+      },
+      {
+        id: 9,
+        nome: "Combo Galera (2 X-Tudo + Batata + Refri)",
+        categoria: "combos",
+        tag: "Combo",
+        emoji: "🎉",
+        desc: "2 X-Tudo completos, porção média de batata frita e 1 refrigerante 1L gelado.",
+        preco: 62.00
+      },
+      {
+        id: 10,
+        nome: "Combo Brasaí (Smash + Batata P + Refri Lata)",
+        categoria: "combos",
+        tag: "Economia",
+        emoji: "🥤",
+        desc: "1 Brasaí Smash Duplo, porção pequena de batata frita e 1 refrigerante lata 350ml.",
+        preco: 38.00
+      },
+      {
+        id: 11,
+        nome: "Batata Frita com Cheddar e Bacon",
+        categoria: "extras",
+        tag: "Porção",
+        emoji: "🍟",
+        desc: "Porção caprichada de batata frita sequinha coberta com cheddar cremoso e cubos de bacon.",
+        preco: 24.00
+      },
+      {
+        id: 12,
+        nome: "Refrigerante Lata 350ml",
+        categoria: "extras",
+        tag: "Gelado",
+        emoji: "🥫",
+        desc: "Opções bem geladas para acompanhar o seu lanche.",
+        preco: 6.00
+      }
+    ];
+
+    let carrinho = {};
+
+    function formatarMoeda(valor) {
+      return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function renderizarProdutos(lista) {
+      const container = document.getElementById("catalogo");
+      container.innerHTML = lista.map(p => `
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">${p.tag}</span>
+            <span>${p.emoji}</span>
+          </div>
+          <div class="card-body">
+            <h2 class="card-title">${p.nome}</h2>
+            <p class="card-desc">${p.desc}</p>
+            <div class="card-footer">
+              <span class="price">${formatarMoeda(p.preco)}</span>
+              <button class="btn-add" onclick="adicionar(${p.id})">+ Adicionar</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function filtrar(categoria, botao) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      botao.classList.add("active");
+
+      if (categoria === "todos") {
+        renderizarProdutos(produtos);
+      } else {
+        renderizarProdutos(produtos.filter(p => p.categoria === categoria));
+      }
+    }
+
+    function adicionar(id) {
+      carrinho[id] = (carrinho[id] || 0) + 1;
+      atualizarBarra();
+    }
+
+    function limparCarrinho() {
+      carrinho = {};
+      atualizarBarra();
+    }
+
+    function atualizarBarra() {
+      let totalItens = 0;
+      let totalValor = 0;
+
+      for (const id in carrinho) {
+        const item = produtos.find(p => p.id === Number(id));
+        if (item) {
+          totalItens += carrinho[id];
+          totalValor += item.preco * carrinho[id];
+        }
+      }
+
+      document.getElementById("qtd-itens").textContent = `${totalItens} ${totalItens === 1 ? "item" : "itens"}`;
+      document.getElementById("total-valor").textContent = formatarMoeda(totalValor);
+      document.getElementById("btn-enviar").disabled = totalItens === 0;
+    }
+
+    function enviarWhatsApp() {
+      let linhas = ["Olá! Gostaria de fazer o seguinte pedido no Brasaí Burger:", ""];
+      let total = 0;
+
+      for (const id in carrinho) {
+        const item = produtos.find(p => p.id === Number(id));
+        const qtd = carrinho[id];
+        const subtotal = item.preco * qtd;
+        total += subtotal;
+        linhas.push(`• ${qtd}x ${item.nome} (${formatarMoeda(subtotal)})`);
+      }
+
+      linhas.push("", `*Total estimado:* ${formatarMoeda(total)}`);
+      const texto = encodeURIComponent(linhas.join("\n"));
+      window.open(`https://wa.me/${WHATSAPP_LOJA}?text=${texto}`, "_blank");
+    }
+
+    renderizarProdutos(produtos);
+  </script>
+</body>
+</html>
